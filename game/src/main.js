@@ -144,8 +144,7 @@ function runGame() {
 
   function handleActions() {
     const actions = input.takeActions();
-    const click = input.takeClick();
-    if (click) handleClick(click);
+    for (const click of input.takeClicks()) handleClick(click);
     if (actions & ACTION_CONFIRM && (screen === SCREEN_TITLE || screen === SCREEN_OVER)) {
       audio.unlock();
       startGame();

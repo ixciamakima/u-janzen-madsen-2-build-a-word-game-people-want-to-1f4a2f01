@@ -13,7 +13,7 @@ export const ACTION_PAUSE = 32;
 export function createInput(canvas) {
   let actions = 0;
   const letters = [];
-  let click = null;
+  const clicks = [];
 
   window.addEventListener('keydown', (event) => {
     if (event.repeat) return;
@@ -31,10 +31,10 @@ export function createInput(canvas) {
 
   canvas.addEventListener('pointerdown', (event) => {
     const rect = canvas.getBoundingClientRect();
-    click = {
+    clicks.push({
       x: (event.clientX - rect.left) * (1280 / rect.width),
       y: (event.clientY - rect.top) * (720 / rect.height),
-    };
+    });
   });
 
   return {
@@ -48,11 +48,9 @@ export function createInput(canvas) {
     takeLetters() {
       return letters.splice(0, letters.length);
     },
-    /** The last pointer click in logical 1280x720 coordinates, or null. */
-    takeClick() {
-      const taken = click;
-      click = null;
-      return taken;
+    /** Every pointer click since the last call, in logical 1280x720 coordinates. */
+    takeClicks() {
+      return clicks.splice(0, clicks.length);
     },
   };
 }
